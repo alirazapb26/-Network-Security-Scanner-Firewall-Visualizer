@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Network Security Scanner & Firewall Visualizer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔒 Network Security Scanner & Firewall Visualizer</h1>
+            <p class="subtitle">Scan networks and simulate firewall rules</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Network Scanner Section -->
+            <section class="card scanner-section">
+                <h2>🔍 Network Scanner</h2>
+                
+                <div class="scanner-controls">
+                    <div class="form-group">
+                        <label for="target">Target IP/Hostname:</label>
+                        <input type="text" id="target" placeholder="e.g., 127.0.0.1 or scanme.nmap.org" value="127.0.0.1">
+                        <small>⚠️ Only scan networks you have permission to test</small>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="scanType">Scan Type:</label>
+                            <select id="scanType">
+                                <option value="tcp">TCP Connect Scan</option>
+                                <option value="syn">TCP SYN Scan (requires admin)</option>
+                                <option value="udp">UDP Scan</option>
+                                <option value="full">Full Scan (Service Detection)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="portRange">Port Range:</label>
+                            <input type="text" id="portRange" placeholder="e.g., 1-1000" value="20-100">
+                        </div>
+                    </div>
+
+                    <button id="startScan" class="btn btn-primary">Start Scan</button>
+                    <div id="scanStatus" class="status-message"></div>
+                </div>
+
+                <div class="results-section">
+                    <h3>Scan Results</h3>
+                    <div id="scanInfo" class="scan-info"></div>
+                    <div class="table-container">
+                        <table id="resultsTable">
+                            <thead>
+                                <tr>
+                                    <th>IP Address</th>
+                                    <th>Port</th>
+                                    <th>Protocol</th>
+                                    <th>State</th>
+                                    <th>Service</th>
+                                    <th>Version</th>
+                                </tr>
+                            </thead>
+                            <tbody id="resultsTableBody">
+                                <tr>
+                                    <td colspan="6" class="no-data">No scan results yet. Start a scan to see results.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Firewall Simulator Section -->
+            <section class="card firewall-section">
+                <h2>🛡️ Firewall Rule Simulator</h2>
+                
+                <div class="firewall-controls">
+                    <h3>Add Firewall Rule</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="ruleAction">Action:</label>
+                            <select id="ruleAction">
+                                <option value="allow">Allow</option>
+                                <option value="deny">Deny</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="ruleIp">IP Address:</label>
+                            <input type="text" id="ruleIp" placeholder="e.g., 192.168.1.* or 'any'" value="any">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="rulePort">Port:</label>
+                            <input type="text" id="rulePort" placeholder="e.g., 80 or 'any'" value="any">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="ruleProtocol">Protocol:</label>
+                            <select id="ruleProtocol">
+                                <option value="any">Any</option>
+                                <option value="tcp">TCP</option>
+                                <option value="udp">UDP</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="rulePriority">Priority (lower = higher priority):</label>
+                            <input type="number" id="rulePriority" value="100" min="1">
+                        </div>
+                    </div>
+
+                    <div class="button-group">
+                        <button id="addRule" class="btn btn-success">Add Rule</button>
+                        <button id="clearRules" class="btn btn-warning">Clear All Rules</button>
+                        <button id="simulateFirewall" class="btn btn-info">Simulate on Scan Results</button>
+                    </div>
+                </div>
+
+                <div class="rules-section">
+                    <h3>Active Firewall Rules (Priority Order)</h3>
+                    <div class="table-container">
+                        <table id="rulesTable">
+                            <thead>
+                                <tr>
+                                    <th>Priority</th>
+                                    <th>Action</th>
+                                    <th>IP Address</th>
+                                    <th>Port</th>
+                                    <th>Protocol</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="rulesTableBody">
+                                <tr>
+                                    <td colspan="6" class="no-data">No firewall rules defined. Add rules to see them here.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Traffic Flow Visualization Section -->
+            <section class="card visualization-section">
+                <h2>📊 Traffic Flow Visualization</h2>
+                <div id="trafficVisualization">
+                    <div class="visualization-placeholder">
+                        <p>Run a scan and simulate firewall rules to see traffic flow visualization</p>
+                    </div>
+                </div>
+                <div id="trafficSummary" class="traffic-summary"></div>
+            </section>
+        </div>
+
+        <footer>
+            <p>⚠️ <strong>Ethical Use Only:</strong> Only scan networks and systems you have explicit permission to test.</p>
+            <p>Network Security Scanner & Firewall Visualizer | Educational Project 2025</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
